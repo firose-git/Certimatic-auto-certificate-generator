@@ -28,7 +28,7 @@ Runs continuously in the background.
 ---
 ## 🚀 Project Preview
 
-![CentriMatic Landing Page](assets/Landing.png)
+![CentriMatic Landing Page](assets/Landing_1.png)
 
 ---
 
