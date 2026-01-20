@@ -64,7 +64,7 @@ Google Form → Google Sheet → CentriMatic Engine → Certificate → Email
 
 ---
 📁 Project Structure
-
+```
 CertiMatic/
 ├── __pycache__/
 ├── certificates/
@@ -82,6 +82,7 @@ CertiMatic/
 ├── requirements.txt
 ├── service_account.json
 └── venv/
+```
 ---
 ## 🔄 Automatic Email Sending – Service Account, Google Sheets & IoT Workshop Setup
 
