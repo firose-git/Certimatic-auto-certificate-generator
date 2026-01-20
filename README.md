@@ -82,9 +82,20 @@ CertiMatic/
 ├── service_account.json
 └── venv/
 
-## 🔄 Automatic Email Sending – Service Account & Google Sheets Setup (Run via Terminal)
+## 🔄 Automatic Email Sending – Service Account, Google Sheets & IoT Workshop Setup
 
-To enable **fully automatic certificate emailing while the server is running**, follow the steps below carefully. This setup ensures the program reads Google Sheet responses and sends certificates **without any manual action**.
+This section explains how to **clone the project**, configure the **Google Service Account**, connect **Google Sheets**, and run the server so that **IoT Workshop certificates are sent automatically while the program is running**.
+
+---
+
+### Clone the Repository
+
+Open terminal and run:
+
+```bash
+git clone https://github.com/firose-git/Certimatic-auto-certificate-generator.git
+cd Certimatic-auto-certificate-generator
+
 
 ---
 
