@@ -82,7 +82,123 @@ CertiMatic/
 ├── service_account.json
 └── venv/
 
+## 🔄 Automatic Email Sending – Service Account & Google Sheets Setup (Run via Terminal)
 
+To enable **fully automatic certificate emailing while the server is running**, follow the steps below carefully. This setup ensures the program reads Google Sheet responses and sends certificates **without any manual action**.
+
+---
+
+### 1️⃣ Create a Google Service Account (Required for Automation)
+
+1. Go to **Google Cloud Console** → https://console.cloud.google.com  
+2. Create a **New Project** (or select an existing one)
+3. Navigate to **IAM & Admin → Service Accounts**
+4. Click **Create Service Account**
+   - Service account name: `certimatic-bot`
+   - Role: **Editor** (or Sheets access)
+5. Click **Done**
+
+---
+
+### 2️⃣ Generate Service Account Key (JSON)
+
+1. Open the created service account
+2. Go to **Keys → Add Key → Create new key**
+3. Select **JSON**
+4. Download the file and rename it as:
+
+service_account.json
+
+
+5. Place this file inside your **project root folder**
+
+📌 Inside this file, copy the value of:
+```json
+"client_email": "xxxx@xxxx.iam.gserviceaccount.com"
+
+3️⃣ Create Google Sheet & Share with Service Account
+
+Create a Google Form
+
+Link it to a Google Sheet (Responses sheet)
+
+Open the Google Sheet → Click Share
+
+Paste the copied client_email from service_account.json
+
+Give Editor access
+
+Save
+
+✅ This step is mandatory — without sharing, automation will NOT work.
+
+4️⃣ Configure .env File
+
+Create a .env file in your project root:
+
+FLASK_APP=certimatic.py
+FLASK_ENV=development
+SECRET_KEY=your_secrets_keys
+EMAIL_DEFAULT_NAME=your_default_sender_name
+GOOGLE_SERVICE_ACCOUNT_JSON=service_account.json
+GOOGLE_SHEET_URL=https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit
+MAIL_USERNAME=your_email@gmail.com
+MAIL_PASSWORD=your_gmail_app_password
+
+
+📌 Use Gmail App Password, not your normal password.
+
+5️⃣ Run the Server (Automation Starts)
+
+In terminal:
+
+python certimatic.py
+
+
+✅ What happens next:
+
+Server starts running
+
+Continuously checks Google Sheet
+
+Detects new entries
+
+Generates certificate automatically
+
+Sends certificate to participant email
+
+No manual trigger needed.
+
+6️⃣ Stop the Server (When Work Is Complete)
+
+When you want to stop automation:
+
+CTRL + C
+
+
+This safely stops the process.
+
+✅ Final Flow Summary
+Google Form Submission
+        ↓
+Google Sheet (Shared with Service Account)
+        ↓
+CertiMatic Server (Running in Terminal)
+        ↓
+Certificate Generated
+        ↓
+Email Sent Automatically
+
+
+📌 Important Notes
+
+Server must remain running for automation
+
+Service account email must be shared with the sheet
+
+.env and service_account.json should never be pushed to GitHub
+
+----
 ⚙️ Setup (Quick)
 
 Add certificate template to static/

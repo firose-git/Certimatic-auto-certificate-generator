@@ -1,13 +1,36 @@
-import gspread
-from oauth2client.service_account import ServiceAccountCredentials
-import json
 
+import json
+import os
+import gspread
+from dotenv import load_dotenv
+from oauth2client.service_account import ServiceAccountCredentials
+
+# Load environment variables
+load_dotenv()
+
+# Google API scope
+scope = [
+    'https://spreadsheets.google.com/feeds',
+    'https://www.googleapis.com/auth/drive'
+]
+
+# Read from .env
+SERVICE_ACCOUNT_FILE = os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON")
+SHEET_URL = os.getenv("GOOGLE_SHEET_URL")
 PROCESSED_FILE = 'processed_ids.json'
 
-scope = ['https://spreadsheets.google.com/feeds','https://www.googleapis.com/auth/drive']
-creds = ServiceAccountCredentials.from_json_keyfile_name('service_account.json', scope)
+# Authorize
+creds = ServiceAccountCredentials.from_json_keyfile_name(
+    SERVICE_ACCOUNT_FILE,
+    scope
+)
 client = gspread.authorize(creds)
-sheet = client.open_by_url('https://docs.google.com/spreadsheets/d/1SUBcGFVyxdOrdQV6NOF4M4gVMxSkYQzg_JarunAQZk8/edit?usp=sharing').sheet1
+
+# Open sheet
+sheet = client.open_by_url(SHEET_URL).sheet1
+
+
+
 
 def fetch_new_entries():
     rows = sheet.get_all_records()

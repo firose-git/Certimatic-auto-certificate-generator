@@ -10,12 +10,13 @@ def set_mail_instance(mail_instance):
 # Generate certificate with centered name
 def generate_certificate(name, filename, batch):
     # Select template based on batch
+    #example college batches 
     if batch == "MCA - 2nd Sem":
-        template_path = 'static/certificate_MCA.png' 
+        template_path = 'static/certificate_1.png' 
     elif batch == "BCA - 1st Sem":
-        template_path = 'static/certificate_template.png' 
+        template_path = 'static/certificate_2.png' 
     elif batch == "BCA - 3rd Sem":
-        template_path = 'static/certificate_BCA2.png' 
+        template_path = 'static/certificate_3.png' 
     else:
         print(f"⚠️ Unknown batch: {batch}. Skipping {name}.")
         return None  # or use a default template if you want
@@ -76,37 +77,37 @@ def process_entries(entries, app, mail):
         processed_emails.add(email)  # ✅ Update in real-time
 
 
-
-# Send certificate email with detailed message
+# Send certificate email with sample message (public-safe)
 def send_email(name, recipient, attachment_path, app, mail):
     with app.app_context():
         msg = Message(
-            subject='🎓 AIMS Institutes - IoT Workshop Certificate',
+            subject='🎓 Workshop Completion Certificate',
             sender=app.config['MAIL_USERNAME'],
             recipients=[recipient]
         )
         msg.body = f"""
 Dear {name},
 
-🎓 Congratulations on successfully completing the *IoT Workshop* organized by **AIMS Institutes** – brought to you by the **Aurora Club**.
+🎓 Congratulations on successfully completing the *Sample Technology Workshop*.
 
-This initiative was guided and supported by:
-Dean: Dr. Rekha Ma’am  
-Faculty: Anusha Ma’am  
+We are pleased to share your **digital certificate of participation**, which recognizes
+your active involvement, enthusiasm, and commitment throughout the program.
 
-Your dedication and participation made this event a success.  
-We’re thrilled to send your official certificate as an attachment to this email.
+This workshop was conducted as part of a learning initiative to provide hands-on exposure
+to modern technologies and practical applications.
 
-🌟 Organizing Team:
-• Kiran Raj  
-• Chandu  
-• Mohamed Firose  
-• Kishor  
-• Vedant  
+Your certificate is attached with this email for your records.
 
-With appreciation and warm regards,  
-**Team Aurora**  
-*AIMS Institutes, Bengaluru*
+🌟 Program Coordination Team:
+• Program Lead  
+• Technical Mentor  
+• Event Coordinator  
+• Support Team  
+
+With best wishes for your continued learning journey,
+
+**Team CertiMatic**  
+*Digital Certificate Automation Platform*
 """
 
         with open(attachment_path, 'rb') as f:
